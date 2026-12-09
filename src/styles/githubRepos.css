@@ -1,0 +1,345 @@
+/* ============ GITHUB REPOS DIALOG ============ */
+
+/* Rules are grouped by component (close button, card, links...) rather than by specificity */
+/* stylelint-disable no-descending-specificity */
+
+.repos-dialog {
+	width: 92%;
+	max-width: 1100px;
+	max-height: 85vh;
+	padding: 0;
+	overflow: visible;
+	background: transparent;
+	border: none;
+	color: var(--dark-text-color);
+}
+
+.darkmode .repos-dialog {
+	color: white;
+}
+
+.repos-dialog[open] {
+	animation: repos-appear 0.2s ease-in-out;
+}
+
+.repos-dialog.hide {
+	animation: repos-hide 0.2s ease-in-out forwards !important;
+}
+
+.repos-dialog::backdrop {
+	background: #0f0f136b;
+	backdrop-filter: blur(6px);
+}
+
+.repos-dialog.hide::backdrop {
+	animation: repos-hide-blur 0.2s ease-in-out forwards;
+}
+
+@keyframes repos-appear {
+	from {
+		opacity: 0;
+		scale: 0.95;
+	}
+}
+
+@keyframes repos-hide {
+	to {
+		opacity: 0;
+		scale: 0.95;
+	}
+}
+
+@keyframes repos-hide-blur {
+	to {
+		backdrop-filter: blur(0);
+	}
+}
+
+.repos-panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	max-height: 85vh;
+	border-radius: 10px;
+	background: white;
+	box-shadow:
+		inset -1px 0 2px rgb(255 255 255 / 25%),
+		inset 0 1px 2px rgb(255 255 255 / 25%),
+		inset 0 0 0 1px rgb(255 255 255 / 3%);
+}
+
+.darkmode .repos-panel {
+	background: #0f0f13e6;
+	backdrop-filter: blur(10px);
+}
+
+/* Close button, same as the projects dialog */
+.repos-close {
+	position: absolute;
+	top: -0.6rem;
+	right: -0.6rem;
+	z-index: 1;
+	width: 2rem;
+	height: 2rem;
+	display: grid;
+	place-items: center;
+	border-radius: 100%;
+	background: var(--dark-body-color);
+	transition: all 0.2s ease-in-out;
+}
+
+.darkmode .repos-close {
+	background: white;
+}
+
+.repos-close img {
+	filter: invert(1);
+	transition: all 0.2s ease-in-out;
+}
+
+.darkmode .repos-close img {
+	filter: invert(0);
+}
+
+.repos-close:hover {
+	scale: 1.07;
+}
+
+.repos-close:hover img {
+	scale: 1.13;
+}
+
+/* Header */
+.repos-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.25rem 1.5rem 1rem;
+	border-bottom: 1px solid rgb(119 129 143 / 20%);
+}
+
+.repos-header h2 {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.repos-count {
+	padding: 2px 9px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: white;
+	border-radius: 999px;
+	background: var(--primary-color);
+}
+
+/* Body */
+.repos-body {
+	overflow-y: auto;
+
+	/* Reserve the scrollbar space so the skeleton and the real list get the same columns */
+	scrollbar-gutter: stable;
+	padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.repos-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 1rem;
+}
+
+/* Card */
+.repo-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: 8px;
+	background: rgb(119 129 143 / 8%);
+	border: 1px solid rgb(119 129 143 / 20%);
+	transition: all 0.2s ease-in-out;
+}
+
+.repo-card:not(.repo-card-skeleton):hover {
+	transform: translateY(-3px);
+	box-shadow: var(--primary-color) 0 5px 30px -12px;
+	border-color: var(--primary-color);
+}
+
+.repo-image {
+	display: block;
+	aspect-ratio: 2 / 1;
+	background: rgb(119 129 143 / 15%);
+	overflow: hidden;
+}
+
+.repo-image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: scale 0.3s ease-in-out;
+}
+
+.repo-card:hover .repo-image img {
+	scale: 1.04;
+}
+
+.repo-info {
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 14px 14px;
+}
+
+.repo-name {
+	font-size: 1rem;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.repo-name a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.repo-name a:hover {
+	text-decoration: underline;
+}
+
+.repo-description {
+	flex-grow: 1;
+	margin: 0;
+	font-size: 0.85rem;
+	opacity: 0.8;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.repo-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.repo-meta {
+	display: flex;
+	gap: 10px;
+	font-size: 0.9rem;
+	opacity: 0.85;
+}
+
+.repo-links {
+	display: flex;
+	gap: 6px;
+}
+
+.repo-links a {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 10px;
+	font-size: 0.8rem;
+	line-height: 1;
+	color: white;
+	text-decoration: none;
+	border-radius: 6px;
+	background: var(--dark-body-color);
+	transition: all 0.2s ease-in-out;
+}
+
+.darkmode .repo-links a:not(.live-link) {
+	background: rgb(255 255 255 / 12%);
+}
+
+.repo-links .live-link {
+	background: var(--primary-color);
+}
+
+.repo-links a:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
+}
+
+.repo-links img {
+	width: 14px;
+	height: 14px;
+	filter: invert(1);
+}
+
+/* Loading skeleton */
+.repo-card-skeleton .repo-image,
+.skeleton-line {
+	animation: repos-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.skeleton-line {
+	display: block;
+	height: 12px;
+	width: 70%;
+	border-radius: 4px;
+	background: rgb(119 129 143 / 20%);
+}
+
+.skeleton-line.short {
+	width: 45%;
+}
+
+@keyframes repos-pulse {
+	to {
+		opacity: 0.45;
+	}
+}
+
+/* Error / empty */
+.repos-message {
+	display: grid;
+	place-items: center;
+	gap: 1rem;
+	padding: 3rem 1rem;
+	text-align: center;
+}
+
+.repos-message p {
+	margin: 0;
+}
+
+.repos-message-actions {
+	display: flex;
+	gap: 10px;
+}
+
+.repos-message-actions button,
+.repos-message-actions a {
+	padding: 0.5rem 1.2rem;
+	font: inherit;
+	font-size: 0.9rem;
+	color: white;
+	text-decoration: none;
+	border-radius: 6px;
+	background: var(--primary-color);
+}
+
+.repos-message-actions a {
+	background: var(--dark-body-color);
+}
+
+@media (width < 570px) {
+	.repos-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+		padding-inline: 1rem;
+	}
+
+	.repos-body {
+		padding-inline: 1rem;
+	}
+}

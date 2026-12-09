@@ -7,6 +7,7 @@ import playSound from '@/utils/play-sound'
 import repoIcon from '@/assets/icons/repo.svg'
 import liveIcon from '@/assets/icons/live.svg'
 import ProjectsDialog from './ProjectsDialog/ProjectsDialog'
+import GithubReposDialog from './GithubReposDialog'
 import '@/styles/projects.css'
 
 const DRAG_THRESHOLD = 5
@@ -16,9 +17,17 @@ export default function Projects () {
 	const [currentProject, setCurrentProject] = useState(Math.floor(projectssData.length / 2))
 	const { translations, language } = useLanguage()
 	const orderProjects = orderArray(projectssData)
+	const [reposOpen, setReposOpen] = useState(false)
 	const containerRef = useRef(null)
 	const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0, pointerId: null })
 	const wheelAnim = useRef({ current: 0, target: 0, raf: null })
+
+	// Open the repos dialog; keep the GitHub link for ctrl/cmd/middle clicks
+	function handleOpenRepos (e) {
+		if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
+		e.preventDefault()
+		setReposOpen(true)
+	}
 
 	function handleProjectModal (name) {
 		if (window.innerWidth < 1050) return
@@ -111,7 +120,14 @@ export default function Projects () {
 
 			<div className='projects-title'>
 				<h2 >{translations.projects.title}</h2>
-				<a className='see-more' href='https://github.com/cosmoart?tab=repositories' target='_blank' rel='noopener noreferrer'>
+				<a
+					className='see-more'
+					href='https://github.com/cosmoart?tab=repositories'
+					target='_blank'
+					rel='noopener noreferrer'
+					aria-haspopup='dialog'
+					onClick={handleOpenRepos}
+				>
 					<span>{translations.projects.more}</span>
 					<img src={liveIcon} alt='' />
 				</a>
@@ -163,6 +179,7 @@ export default function Projects () {
 			</div>
 
 			<ProjectsDialog currentProject={currentProject} setCurrentProject={setCurrentProject} />
+			<GithubReposDialog open={reposOpen} onClose={() => setReposOpen(false)} />
 		</section >
 	)
 }

@@ -28,6 +28,15 @@
 		"title": "Proyectos",
 		"more": "Ver más",
 		"code": "Código",
-		"live": "Página"
+		"live": "Página",
+		"repos": {
+			"title": "Más proyectos",
+			"profile": "Ver en GitHub",
+			"error": "No se pudieron cargar los repositorios de GitHub.",
+			"retry": "Reintentar",
+			"empty": "No hay más repositorios por ahora.",
+			"noDescription": "Sin descripción.",
+			"stars": "Estrellas"
+		}
 	}
 }

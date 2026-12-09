@@ -28,6 +28,15 @@
 		"title": "Projects",
 		"more": "View more",
 		"code": "Code",
-		"live": "Live"
+		"live": "Live",
+		"repos": {
+			"title": "More projects",
+			"profile": "View on GitHub",
+			"error": "Couldn't load the GitHub repositories.",
+			"retry": "Try again",
+			"empty": "No more repositories for now.",
+			"noDescription": "No description.",
+			"stars": "Stars"
+		}
 	}
 }
