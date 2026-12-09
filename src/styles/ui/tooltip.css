@@ -9,6 +9,10 @@
 	translate: 0 1rem;
 	opacity: 0;
 	z-index: 99999;
+
+	/* Purely visual: hidden tooltips must not catch the mouse or text selection over other UI */
+	pointer-events: none;
+	user-select: none;
 }
 
 .darkmode .tooltip {
@@ -18,7 +22,6 @@
 
 .tooltip-container:hover .tooltip {
 	opacity: 1;
-	pointer-events: auto;
 	translate: 0;
 }
 
