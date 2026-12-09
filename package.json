@@ -6,25 +6,27 @@
 	"scripts": {
 		"dev": "vite --host",
 		"build": "vite build",
-		"lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+		"lint": "eslint src --report-unused-disable-directives --max-warnings 0",
 		"preview": "vite preview"
 	},
 	"dependencies": {
-		"@vercel/analytics": "1.0.2",
-		"react": "18.2.0",
-		"react-dom": "18.2.0"
+		"@vercel/analytics": "2.0.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
 	},
 	"devDependencies": {
-		"@types/react": "18.0.28",
-		"@types/react-dom": "18.0.11",
-		"@vitejs/plugin-react": "6.0.2",
-		"eslint": "8.38.0",
-		"eslint-plugin-react": "7.32.2",
-		"eslint-plugin-react-hooks": "4.6.0",
-		"eslint-plugin-react-refresh": "0.3.4",
-		"standard": "17.0.0",
-		"stylelint": "15.10.3",
-		"stylelint-config-standard": "34.0.0",
-		"vite": "8.0.16"
+		"@eslint/js": "9.39.5",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.3.1",
+		"eslint": "9.39.5",
+		"eslint-plugin-react": "7.37.5",
+		"eslint-plugin-react-hooks": "7.1.1",
+		"eslint-plugin-react-refresh": "0.5.8",
+		"globals": "17.15.0",
+		"neostandard": "0.14.2",
+		"stylelint": "18.2.0",
+		"stylelint-config-standard": "41.1.0",
+		"vite": "8.4.2"
 	}
 }
