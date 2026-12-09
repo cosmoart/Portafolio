@@ -2,7 +2,7 @@
 
 <!-- PROJECT LOGO -->
 <div align="center">
-	<a href="https://cosmoart.vercel.app">
+	<a href="https://cosmoart.dev">
 		<img src="./readme/preview-header.webp" alt="Portafolio preview" />
 	</a>
 <br/>
@@ -12,7 +12,7 @@
 
 My portafolio, made with React, CSS y JS. Design made by me in figma.
 
-  <a href="https://cosmoart.vercel.app">View Demo</a>
+  <a href="https://cosmoart.dev">View Demo</a>
   ·
   <a href="https://github.com/cosmoart/Portafolio/issues">Report Bug</a>
   ·
@@ -83,7 +83,7 @@ Distributed under the MIT License. See [`LICENSE`](https://github.com/cosmoart/p
 <!-- CONTACT -->
 ## Contact
 
--   My website - [cosmoart.vercel.app](https://cosmoart.vercel.app)
+-   My website - [cosmoart.dev](https://cosmoart.dev)
 -   Twitter - [@CosmoArt0](https://twitter.com/cosmoart0)
 -   Instagram - [@cosmo_art0](https://www.instagram.com/cosmo_art0/)
 
