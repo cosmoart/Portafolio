@@ -10,30 +10,161 @@
 .logo img {
 	width: 100px;
 	z-index: 1;
+	pointer-events: none;
 
 	/* filter: invert(1); */
 }
 
+/* The whole logo card opens the color picker */
 .color-picker {
-	overflow: hidden;
-	border-radius: 8px;
 	position: absolute;
+	inset: 0;
 	width: 100%;
 	height: 100%;
-	-webkit-appearance: none;
-	appearance: none;
 	padding: 0;
 	margin: 0;
-	border: none;
+	border-radius: 8px;
+	background: none;
+}
+
+.color-picker:focus-visible {
+	outline: 4px dashed white;
+	outline-offset: -14px;
+}
+
+/* ============ COLOR POPOVER ============ */
+
+.color-popover {
+	position: absolute;
+	bottom: calc(100% + 12px);
+	left: 0;
+
+	/* Above hovered skills (z-index 100) and their tooltips, below the loading screen (1000) */
+	z-index: 500;
+	width: 15rem;
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	border-radius: 8px;
+	background: #ebebfa;
+	border: 1px solid rgb(119 129 143 / 20%);
+	box-shadow:
+		var(--primary-color) 0 5px 30px -10px,
+		rgb(0 0 0 / 25%) 0 10px 30px -5px;
+	transform-origin: bottom left;
+	animation: color-popover-in 0.18s cubic-bezier(0.53, 0.55, 0.23, 1.07);
+}
+
+.darkmode .color-popover {
+	background: var(--dark-section-color);
+}
+
+@keyframes color-popover-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px) scale(0.96);
+	}
+}
+
+/* react-colorful (its BEM class names aren't kebab-case) */
+/* stylelint-disable selector-class-pattern */
+.color-popover .react-colorful {
+	width: 100%;
+	height: 180px;
+	gap: 12px;
+}
+
+.color-popover .react-colorful__saturation {
+	border-radius: 6px;
+	border-bottom: none;
+}
+
+.color-popover .react-colorful__hue {
+	flex: 0 0 12px;
+	border-radius: 999px;
+}
+
+.color-popover .react-colorful__pointer {
+	width: 18px;
+	height: 18px;
+	border: 3px solid white;
+	box-shadow: rgb(0 0 0 / 40%) 0 2px 6px;
+}
+
+.color-popover .react-colorful__hue-pointer {
+	width: 16px;
+	height: 16px;
+}
+/* stylelint-enable selector-class-pattern */
+
+/* Hex input */
+.color-popover-hex {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.color-popover-preview {
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	border: 1px solid rgb(119 129 143 / 25%);
+}
+
+.color-popover-hex input {
+	flex-grow: 1;
+	min-width: 0;
+	height: 32px;
+	padding: 0 10px;
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: inherit;
+	background: rgb(119 129 143 / 12%);
+	border: 1px solid rgb(119 129 143 / 25%);
+	border-radius: 6px;
 	outline: none;
 }
 
-.color-picker::-webkit-color-swatch-wrapper {
-	padding: 0;
+.color-popover-hex input:focus {
+	border-color: var(--primary-color);
 }
 
-.color-picker::-webkit-color-swatch {
-	border: none;
+/* Presets */
+.color-popover-presets {
+	display: flex;
+	justify-content: space-between;
+}
+
+.color-popover-presets button {
+	display: block;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--swatch);
+	transition: scale 0.2s;
+}
+
+.color-popover-presets button[aria-pressed='true'] {
+	box-shadow:
+		0 0 0 2px #ebebfa,
+		0 0 0 4px var(--swatch);
+}
+
+.darkmode .color-popover-presets button[aria-pressed='true'] {
+	box-shadow:
+		0 0 0 2px var(--dark-section-color),
+		0 0 0 4px var(--swatch);
+}
+
+@media (any-hover: hover) {
+	.color-popover-presets button:hover {
+		scale: 1.15;
+	}
 }
 
 .logo-border {
