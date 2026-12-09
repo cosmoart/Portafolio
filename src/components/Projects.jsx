@@ -1,7 +1,7 @@
 import projectssData from '@/assets/json/projects.js'
 import { useLanguage } from '@/context/language'
 import { orderArray } from '@/utils/order-array'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import playSound from '@/utils/play-sound'
 
 import repoIcon from '@/assets/icons/repo.svg'
@@ -10,6 +10,7 @@ import ProjectsDialog from './ProjectsDialog/ProjectsDialog'
 import '@/styles/projects.css'
 
 const DRAG_THRESHOLD = 5
+const WHEEL_EASE = 0.2
 
 export default function Projects () {
 	const [currentProject, setCurrentProject] = useState(Math.floor(projectssData.length / 2))
@@ -17,6 +18,7 @@ export default function Projects () {
 	const orderProjects = orderArray(projectssData)
 	const containerRef = useRef(null)
 	const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0, pointerId: null })
+	const wheelAnim = useRef({ current: 0, target: 0, raf: null })
 
 	function handleProjectModal (name) {
 		if (window.innerWidth < 1050) return
@@ -24,16 +26,55 @@ export default function Projects () {
 		document.querySelector('.projects-dialog').showModal()
 	}
 
-	function handleWheel (e) {
-		if (window.innerWidth < 1050) return
-		e.preventDefault()
-		document.querySelector('.projects-container').scrollBy({
-			left: e.deltaY
-		})
-	}
+	// Wheel scrolling: accumulate every wheel tick into a target and ease towards it,
+	// so fast wheel spins add up instead of restarting a smooth-scroll animation.
+	// Registered natively because React's onWheel is passive and can't preventDefault.
+	useEffect(() => {
+		const el = containerRef.current
+		const anim = wheelAnim.current
+
+		function step () {
+			const diff = anim.target - anim.current
+			if (Math.abs(diff) < 0.5) {
+				el.scrollLeft = anim.target
+				anim.raf = null
+				return
+			}
+			anim.current += diff * WHEEL_EASE
+			el.scrollLeft = anim.current
+			anim.raf = requestAnimationFrame(step)
+		}
+
+		function onWheel (e) {
+			if (window.innerWidth < 1050) return
+			// Let native horizontal scrolling (trackpads, shift+wheel) work as usual
+			if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+			e.preventDefault()
+
+			const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+			const max = el.scrollWidth - el.clientWidth
+			if (!anim.raf) {
+				anim.current = el.scrollLeft
+				anim.target = el.scrollLeft
+			}
+			anim.target = Math.max(0, Math.min(max, anim.target + delta))
+			if (!anim.raf) anim.raf = requestAnimationFrame(step)
+		}
+
+		el.addEventListener('wheel', onWheel, { passive: false })
+		return () => {
+			el.removeEventListener('wheel', onWheel)
+			if (anim.raf) cancelAnimationFrame(anim.raf)
+			anim.raf = null
+		}
+	}, [])
 
 	function handlePointerDown (e) {
 		if (e.pointerType !== 'mouse' || e.button !== 0 || window.innerWidth < 1050) return
+		if (wheelAnim.current.raf) {
+			cancelAnimationFrame(wheelAnim.current.raf)
+			wheelAnim.current.raf = null
+		}
 		drag.current = { active: true, moved: false, startX: e.clientX, startScroll: containerRef.current.scrollLeft, pointerId: e.pointerId }
 	}
 
@@ -79,7 +120,6 @@ export default function Projects () {
 			<div
 				className='projects-container'
 				ref={containerRef}
-				onWheel={handleWheel}
 				onPointerDown={handlePointerDown}
 				onPointerMove={handlePointerMove}
 				onPointerUp={handlePointerUp}

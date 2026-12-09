@@ -52,7 +52,6 @@
 	gap: 1rem;
 	padding: 15px;
 	flex-direction: column;
-	scroll-behavior: smooth;
 }
 
 .projects-container::-webkit-scrollbar {
@@ -260,7 +259,6 @@
 	}
 
 	.projects-container.dragging {
-		scroll-behavior: auto;
 		cursor: grabbing;
 		user-select: none;
 	}
