@@ -259,6 +259,16 @@
 		display: none;
 	}
 
+	.projects-container.dragging {
+		scroll-behavior: auto;
+		cursor: grabbing;
+		user-select: none;
+	}
+
+	.projects-container.dragging .project {
+		cursor: grabbing;
+	}
+
 	.project {
 		width: 20.5rem;
 		max-height: 19rem;

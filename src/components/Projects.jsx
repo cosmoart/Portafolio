@@ -1,7 +1,7 @@
 import projectssData from '@/assets/json/projects.js'
 import { useLanguage } from '@/context/language'
 import { orderArray } from '@/utils/order-array'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import playSound from '@/utils/play-sound'
 
 import repoIcon from '@/assets/icons/repo.svg'
@@ -9,10 +9,14 @@ import liveIcon from '@/assets/icons/live.svg'
 import ProjectsDialog from './ProjectsDialog/ProjectsDialog'
 import '@/styles/projects.css'
 
+const DRAG_THRESHOLD = 5
+
 export default function Projects () {
 	const [currentProject, setCurrentProject] = useState(Math.floor(projectssData.length / 2))
 	const { translations, language } = useLanguage()
 	const orderProjects = orderArray(projectssData)
+	const containerRef = useRef(null)
+	const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0, pointerId: null })
 
 	function handleProjectModal (name) {
 		if (window.innerWidth < 1050) return
@@ -28,6 +32,38 @@ export default function Projects () {
 		})
 	}
 
+	function handlePointerDown (e) {
+		if (e.pointerType !== 'mouse' || e.button !== 0 || window.innerWidth < 1050) return
+		drag.current = { active: true, moved: false, startX: e.clientX, startScroll: containerRef.current.scrollLeft, pointerId: e.pointerId }
+	}
+
+	function handlePointerMove (e) {
+		const state = drag.current
+		if (!state.active) return
+		const dx = e.clientX - state.startX
+		if (!state.moved) {
+			if (Math.abs(dx) < DRAG_THRESHOLD) return
+			state.moved = true
+			containerRef.current.classList.add('dragging')
+			containerRef.current.setPointerCapture(state.pointerId)
+		}
+		containerRef.current.scrollLeft = state.startScroll - dx
+	}
+
+	function handlePointerUp () {
+		if (!drag.current.active) return
+		drag.current.active = false
+		containerRef.current.classList.remove('dragging')
+	}
+
+	// Avoid opening the project modal when the click ends a drag
+	function handleClickCapture (e) {
+		if (!drag.current.moved) return
+		e.preventDefault()
+		e.stopPropagation()
+		drag.current.moved = false
+	}
+
 	return (
 		<section className='section projects'>
 			<div className='wave'></div>
@@ -40,7 +76,17 @@ export default function Projects () {
 				</a>
 			</div>
 
-			<div className='projects-container' onWheel={handleWheel}>
+			<div
+				className='projects-container'
+				ref={containerRef}
+				onWheel={handleWheel}
+				onPointerDown={handlePointerDown}
+				onPointerMove={handlePointerMove}
+				onPointerUp={handlePointerUp}
+				onPointerCancel={handlePointerUp}
+				onClickCapture={handleClickCapture}
+				onDragStart={e => e.preventDefault()}
+			>
 				{projectssData.map((project, index) => {
 					return (
 						<article className='project' key={index} onClick={() => handleProjectModal(project.name)} onMouseEnter={() => playSound('hover.ogg', 0.02)} tabIndex='0'
